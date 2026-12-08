@@ -19,6 +19,8 @@ Bez Node: `python3 -m http.server 8047` v této složce a otevři `http://127.0.
 
 ## Mobil (Android / iPhone)
 
+**Hraj online:** https://gerchanisko.github.io/-pr-zdn-koruna/ (GitHub Pages, stačí otevřít v mobilu)
+
 Na telefonu se ovládání samo přepne na dotykové. Hraje se **na šířku**.
 
 ```sh
