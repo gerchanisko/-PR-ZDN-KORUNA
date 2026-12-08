@@ -9,6 +9,7 @@
   "scripts": {
     "start": "node tools/serve.js --open",
     "serve": "node tools/serve.js",
+    "mobile": "node tools/serve.js --lan",
     "test": "node tools/playtest.js",
     "preview": "node tools/preview.js"
   },

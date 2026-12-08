@@ -8,6 +8,7 @@ import { signTex } from '../../assets/textures.js';
 import { ps1Mat } from '../../engine/ps1.js';
 import { sound } from '../../engine/audio.js';
 import { addNPC, closeup } from '../npc.js';
+import { isTouch } from '../../engine/touch.js';
 
 
 export function buildHub(game) {
@@ -85,7 +86,7 @@ export function buildHub(game) {
         'První krystal je za prvními dveřmi. Ostatní dveře ještě nejsou... hotové.',
         'Vezmi si tuhle mapu. Kreslil ji někdo, kdo tu byl před tebou.',
       ], { silent: true });
-      game.give('mapa', 'MAPA ARDEMOORU  [Tab]');
+      game.give('mapa', isTouch ? 'MAPA ARDEMOORU  [INV]' : 'MAPA ARDEMOORU  [Tab]');
       await say('Je 16:47. Pořád je 16:47.', { glitch: 0.08 });
       F.talkedKing = true;
       back();
@@ -190,6 +191,6 @@ export function buildHub(game) {
   R.cam([-12, -2, 12, 6], [-6, 5, -11]);             // střed
   R.cam([-12, -14, 12, -2], [-4, 4.6, -13.4]);     // jih
 
-  R.intro = () => { ui.toast(game.firstPerson ? 'W/S chůze · A/D úkrok · šipky/myš otáčení · V pohled' : 'Šipky: tank ovládání · V pohled', 6); ui.caption('Ardemoor. Slunce tu nikdy nezapadne. Král čeká na trůnu na severu.', 6); };
+  R.intro = () => { ui.toast(isTouch ? 'Páčka vlevo: chůze · tažení vpravo: rozhlížení · BĚH · AKCE' : game.firstPerson ? 'W/S chůze · A/D úkrok · šipky/myš otáčení · V pohled' : 'Šipky: tank ovládání · V pohled', 6); ui.caption('Ardemoor. Slunce tu nikdy nezapadne. Král čeká na trůnu na severu.', 6); };
   return R;
 }

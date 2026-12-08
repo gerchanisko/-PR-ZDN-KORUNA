@@ -9,6 +9,7 @@ class Input {
     this.held = {}; this.hits = {}; this.pending = {}; this.virtual = {}; this.virtualHits = {}; this.vpending = {};
     this.anyKey = false; this.anyPending = false;
     this.codes = {}; this.pad = {}; this.mouseX = 0; this.mouseY = 0;
+    this.axis = { x: 0, y: 0, active: false }; // dotyková páčka (touch.js), -1..1
     addEventListener('mousemove', e => { if (document.pointerLockElement) { this.mouseX += e.movementX; this.mouseY += e.movementY; } });
     addEventListener('keydown', e => {
       const a = MAP[e.code];

@@ -9,7 +9,8 @@ import os from 'node:os';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const port = Number(args[args.indexOf('--port') + 1]) || 8047;
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.png': 'image/png', '.json': 'application/json' };
+const host = args.includes('--lan') ? '0.0.0.0' : '127.0.0.1'; // --lan: hra dostupná i z mobilu ve stejné Wi-Fi
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.png': 'image/png', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml' };
 
 export function startServer(p = port) {
   const srv = http.createServer((req, res) => {
@@ -29,7 +30,7 @@ export function startServer(p = port) {
       res.end(data);
     });
   });
-  return new Promise((res, rej) => { srv.once('error', rej); srv.listen(p, '127.0.0.1', () => res(srv)); });
+  return new Promise((res, rej) => { srv.once('error', rej); srv.listen(p, host, () => res(srv)); });
 }
 
 /** Běží už na portu tahle hra? */
@@ -48,6 +49,10 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   }
   const url = `http://127.0.0.1:${p}/`;
   console.log(reused ? `Hra už běží na ${url} – jen otevírám okno.` : `PRÁZDNÁ KORUNA běží na ${url}  (Ctrl+C ukončí)`);
+  if (host === '0.0.0.0' && !reused) {
+    const ips = Object.values(os.networkInterfaces()).flat().filter(i => i && i.family === 'IPv4' && !i.internal).map(i => i.address);
+    for (const ip of ips) console.log(`  z mobilu (stejná Wi-Fi): http://${ip}:${p}/`);
+  }
   if (args.includes('--open')) {
     const browsers = ['chromium', 'google-chrome-stable', 'google-chrome', 'brave', 'firefox'];
     const which = b => { try { return fs.statSync(`/usr/bin/${b}`).isFile(); } catch { return false; } };

@@ -2,6 +2,7 @@
 import * as THREE from '../lib/three.module.js';
 import { PS1Renderer, shared, setLights } from './engine/ps1.js';
 import { input } from './engine/input.js';
+import { setupTouch, isTouch } from './engine/touch.js';
 import { sound } from './engine/audio.js';
 import { buildTextures } from './assets/textures.js';
 import { setTextures, makeWren, animate, M } from './assets/models.js';
@@ -32,7 +33,7 @@ class Game {
     this.player = { obj: makeWren(), pos: new THREE.Vector3(), angle: 0, pitch: 0, speed: 0, strafe: 0, bob: 0, hidden: false, turnLeft: 0, stepAcc: 0, visible: true };
     this.lock = 0; this.paused = false; this.mode = 'boot';
     this.firstPerson = localStorage.getItem('pk-view') !== 'fixed';
-    document.getElementById('ui').addEventListener('click', () => { if (this.firstPerson && this.mode === 'play') document.getElementById('ui').requestPointerLock?.(); });
+    document.getElementById('ui').addEventListener('click', () => { if (!isTouch && this.firstPerson && this.mode === 'play') document.getElementById('ui').requestPointerLock?.(); });
     this.time = 0; this.timers = [];
     this.fadeV = 1; this.fadeTarget = 1; this.fadeSpeed = 2; this.fadeRes = null;
     this.glitch = { tear: 0, shift: 0, noise: 0, wobble: 0, flash: 0 };
@@ -144,7 +145,11 @@ class Game {
         if (input.down('left')) turn += 1;
         if (input.down('right')) turn -= 1;
       }
-      if (input.down('up')) fwd = 1; else if (input.down('down')) fwd = -0.55;
+      const A = input.axis;
+      if (A.active) { // dotyková páčka: plynulá rychlost, v 1. osobě úkrok, jinak otáčení
+        fwd = -A.y < 0 ? -A.y * 0.55 : -A.y;
+        if (fp) strafe -= A.x; else turn = -A.x;
+      } else if (input.down('up')) fwd = 1; else if (input.down('down')) fwd = -0.55;
       run = input.down('run') && fwd > 0;
       if (input.hit('turn') && p.turnLeft <= 0) p.turnLeft = Math.PI;
     }
@@ -275,6 +280,7 @@ class Game {
 }
 
 const game = new Game();
+setupTouch(game);
 window.__game = game;
 window.__input = input;
 loading.remove();

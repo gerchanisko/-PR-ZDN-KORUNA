@@ -17,6 +17,27 @@ takže `npm install` není potřeba pro hraní — jen pro automatické testy.
 
 Bez Node: `python3 -m http.server 8047` v této složce a otevři `http://127.0.0.1:8047/`.
 
+## Mobil (Android / iPhone)
+
+Na telefonu se ovládání samo přepne na dotykové. Hraje se **na šířku**.
+
+```sh
+npm run mobile       # server dostupný v celé Wi-Fi, vypíše adresu pro mobil
+```
+
+Otevři vypsanou adresu (`http://192.168.x.x:8047/`) v Chrome/Safari na telefonu. Přes „Přidat na plochu“
+se hra spouští přes celou obrazovku jako aplikace. Na počítači se dotykové ovládání dá vyzkoušet přidáním `?touch` do adresy.
+
+| Akce | Dotyk |
+|---|---|
+| Chůze / úkrok (v menu výběr) | páčka – polož palec kamkoli do levé části obrazovky |
+| Rozhlížení | táhni prstem v pravé části |
+| Akce / mluvit / potvrdit | **AKCE** (v dialozích a menu stačí ťuknout kamkoli vpravo) |
+| Běh | **BĚH** (zapne/vypne, vypne se i po puštění páčky) |
+| Otočka o 180° | **↻** |
+| Inventář a mapa / pauza | **INV** / **II** |
+| Pohled / zvuk | **👁** / **♪** |
+
 ## Ovládání
 
 Hra je ve **first person** (styl PS1 dungeonů typu King's Field). Klávesou **V** se dá kdykoli přepnout
@@ -83,7 +104,7 @@ Playtest neobchází herní logiku: hru ovládá virtuálními stisky kláves p�
 ```
 index.html            vstup hry           preview.html   náhled assetů
 src/main.js           smyčka, hráč, kamery, glitche, přechody
-src/engine/           ps1.js (render), audio.js, input.js
+src/engine/           ps1.js (render), audio.js, input.js, touch.js (mobilní ovládání)
 src/assets/           textures.js, models.js
 src/game/             ui.js, menu.js, inventory.js (mapa), npc.js, room.js, bot.js,
                       lore.js (repliky a co maže ukládání), stalker.js (pronásledovatelé + schovávání),
